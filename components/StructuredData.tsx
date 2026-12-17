@@ -21,14 +21,18 @@ export function LocalBusinessSchema({ bookstore }: LocalBusinessSchemaProps) {
     '@type': 'BookStore',
     name: bookstore.name,
     description: description.source === 'template' ? undefined : description.text,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: bookstore.street,
-      addressLocality: bookstore.city,
-      addressRegion: bookstore.state,
-      postalCode: bookstore.zip,
-      addressCountry: 'US',
-    },
+    // Online-only shops have no address
+    address:
+      bookstore.city || bookstore.state
+        ? {
+            '@type': 'PostalAddress',
+            streetAddress: bookstore.street,
+            addressLocality: bookstore.city,
+            addressRegion: bookstore.state,
+            postalCode: bookstore.zip,
+            addressCountry: 'US',
+          }
+        : undefined,
     geo:
       bookstore.latitude && bookstore.longitude
         ? {
