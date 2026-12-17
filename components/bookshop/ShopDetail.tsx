@@ -171,7 +171,7 @@ export default function ShopDetail({ bookstore: b, canonicalSlug, nearby, events
                     src: photoUrl,
                     thumbSrc: getBookshopPhotoUrl(b, 'thumb') ?? undefined,
                     mediumSrc: getBookshopPhotoUrl(b, 'medium') ?? undefined,
-                    alt: `${b.name} in ${b.city}, ${getStateAbbrev(b.state)}`,
+                    alt: [b.name, [b.city, getStateAbbrev(b.state)].filter(Boolean).join(', ')].filter(Boolean).join(' in '),
                     credit: b.photoAttribution ? { name: b.photoAttribution, url: b.photoAttributionUrl } : null,
                   },
                 ]}

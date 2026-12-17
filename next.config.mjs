@@ -55,6 +55,13 @@ const nextConfig = {
         destination: '/directory?features=:featureId',
         permanent: true,
       },
+      // Shop pages whose slug changed when the shop was renamed in the Sheet
+      // (the slug comes from the name), so old links keep working.
+      {
+        source: '/bookshop/the-big-dragon', // id 3141, renamed 2026-12-16
+        destination: '/bookshop/the-drowsy-dragon-bookstore',
+        permanent: true,
+      },
     ];
   },
 

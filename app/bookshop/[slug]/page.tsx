@@ -83,11 +83,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     // Share images come from ./opengraph-image.tsx (file convention)
 
+    const place = [bookstore.city, getStateAbbrev(bookstore.state)].filter(Boolean).join(', ');
+
     return {
       title: {
         absolute: fitTitle([
-          `${bookstore.name} | Bookshop in ${bookstore.city}, ${getStateAbbrev(bookstore.state)} | ${BRAND}`,
-          `${bookstore.name}, ${bookstore.city}, ${getStateAbbrev(bookstore.state)} | ${BRAND}`,
+          // Online-only shops have no city or state
+          ...(place
+            ? [`${bookstore.name} | Bookshop in ${place} | ${BRAND}`, `${bookstore.name}, ${place} | ${BRAND}`]
+            : []),
           `${bookstore.name} | ${BRAND}`,
           bookstore.name,
         ]),
